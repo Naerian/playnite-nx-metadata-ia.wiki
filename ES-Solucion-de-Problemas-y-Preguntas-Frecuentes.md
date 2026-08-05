@@ -12,6 +12,16 @@ La cuenta, el modelo o la ruta de OpenRouter requieren saldo. Comprueba el model
 
 Se ha alcanzado un límite de peticiones, tokens, uso diario o capacidad. Espera al reinicio, reduce el lote, cambia de modelo/proveedor o utiliza LM Studio/Ollama localmente.
 
+## La lista de modelos está vacía o incompleta
+
+Introduce primero la API key, aplica el proveedor y usa **Actualizar modelos**. Los proveedores solo devuelven los modelos visibles para esa cuenta y algunos endpoints compatibles no implementan el listado. El selector sigue siendo editable, por lo que puede escribirse manualmente un identificador privado o personalizado válido.
+
+Actualizar Metadata AI o refrescar la lista no elimina el modelo guardado. Si ya no se anuncia, permanece como entrada personalizada seleccionable. Aplicar un proveedor distinto sí lo sustituye intencionadamente por el modelo predeterminado del nuevo proveedor.
+
+## Gemini indica que el modelo seleccionado no existe
+
+Actualiza la lista y selecciona un modelo general de texto estable disponible para el proyecto de Google AI asociado a la API key. Metadata AI oculta de la lista normal los modelos de imagen, audio, embeddings, experimentales, preview y versiones redundantes. Las suscripciones de consumo de Google y la aplicación Gemini no proporcionan por sí solas cuota de API para extensiones.
+
 ## Una prueba responde pero no encuentra candidatos
 
 En fuentes multimedia significa que la conexión funciona, pero el juego de prueba no produjo una coincidencia útil con los filtros actuales. No implica necesariamente que la clave sea incorrecta.
@@ -22,7 +32,7 @@ En fuentes multimedia significa que la conexión funciona, pero el juego de prue
 
 ## La sinopsis es más corta de lo solicitado
 
-La longitud es una instruccion, no un número determinista de palabras. Prueba un modelo mejor, reduce los campos solicitados, deja solo `{synopsis}` en la plantilla o añade una instruccion precisa.
+La longitud es una instrucción, no un número determinista de palabras. Prueba un modelo mejor, reduce los campos solicitados, deja solo `{synopsis}` en la plantilla o añade una instrucción precisa.
 
 ## Los encabezados de la plantilla tienen otro idioma
 
@@ -42,8 +52,22 @@ Comprueba que la fuente esté activa para ese tipo, que la clave sea válida y q
 
 ## ¿Por qué aparecen imágenes 4K si el resultado final es 1080p?
 
-El preset indica el tamaño final, no la resolución maxima de origen. Una fuente 4K puede ofrecer un recorte 1080p más limpio. Usa prioridad por resolución o calidad estricta para controlar la selección automática.
+El preset indica el tamaño final, no la resolución máxima de origen. Una fuente 4K puede ofrecer un recorte 1080p más limpio. Usa prioridad por resolución o calidad estricta para controlar la selección automática.
 
-## Donde informo de un error?
+## La serie o el orden de nombre quedan vacíos
+
+Configura las credenciales de IGDB en **Media > Fuentes** y prueba la fuente. La consulta necesita identificar el título con fiabilidad y encontrar una colección o franquicia utilizable. El juego puede quedar sin cambios si es un spin-off, remake, expansión, antología o edición ambigua que no puede situarse con seguridad entre los lanzamientos principales.
+
+El resultado del lote muestra la causa concreta. Metadata AI prefiere dejar el campo vacío o conservar el valor actual antes que inventar una posición en la serie.
+
+## Un lote se detuvo antes de actualizar todos los juegos
+
+La ventana final enumera los juegos no modificados y sus causas. Usa **Reintentar pendientes** después de resolver la cuota, credenciales o conexión; **Copiar listado** o **Exportar listado** permiten conservar el informe. Los juegos completados antes de detenerse permanecen actualizados.
+
+## No aparece la acción de logos de Extra Metadata Loader
+
+Instala Extra Metadata Loader, configura una API key válida de SteamGridDB y activa la integración de logos en **Media > Descargas**. Reinicia o refresca Playnite si Extra Metadata Loader se instaló mientras Playnite estaba abierto. Los logos se ofrecen como acción individual por juego y no se generan mediante IA.
+
+## ¿Dónde informo de un error?
 
 Utiliza [GitHub Issues](https://github.com/Naerian/playnite-nx-metadata-ia/issues). Incluye versión de la extensión y Playnite, proveedor/fuente, título, acción utilizada y descripción breve. No publiques API keys.

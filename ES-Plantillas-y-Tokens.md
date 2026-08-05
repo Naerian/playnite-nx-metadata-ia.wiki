@@ -1,6 +1,6 @@
 # Plantillas y tokens
 
-Las plantillas controlan la estructura de la descripción de Playnite. No deciden que campos se aplican; esas reglas se encuentran en **Campos**.
+Las plantillas controlan la estructura de la descripción de Playnite. No deciden qué campos se aplican; esas reglas se encuentran en **Campos**.
 
 ## Plantillas HTML
 
@@ -13,7 +13,9 @@ Playnite representa HTML en las descripciones. Utiliza párrafos, encabezados y 
 {features}
 ```
 
-El texto escrito directamente en una plantilla es literal. Si escribes un encabezado en español, seguira en español aunque el idioma de salida sea inglés. La extensión localiza los encabezados de las plantillas predeterminadas, pero el usuario debe traducir los encabezados personalizados.
+El texto escrito directamente en una plantilla es literal. Si escribes un encabezado en español, seguirá en español aunque el idioma de salida sea inglés. La extensión localiza los encabezados de las plantillas predeterminadas, pero el usuario debe traducir los encabezados personalizados.
+
+Los tokens de prosa generada se normalizan como HTML válido. Los distintos párrafos se convierten en elementos `<p>` separados y los saltos dentro de un párrafo utilizan `<br/>`. Los tokens de listas, como características, se representan como listas. Así Playnite conserva el espaciado aunque el proveedor devuelva texto plano con líneas vacías.
 
 ## Tokens disponibles
 
@@ -23,7 +25,7 @@ El texto escrito directamente en una plantilla es literal. Si escribes un encabe
 | `{synopsis}` | Sinopsis amplia; puede contener varios párrafos según su longitud. |
 | `{premise}` | Punto de partida narrativo o conceptual. |
 | `{gameplay}` | Bucle principal de juego y mecánicas. |
-| `{tone}` | Tono y estilo de presentacion. |
+| `{tone}` | Tono y estilo de presentación. |
 | `{setting}` | Mundo, lugar o época. |
 | `{perspective}` | Cámara o punto de vista. |
 | `{playModes}` | Un jugador, cooperativo, online, multijugador local, PvP y modos similares. |
@@ -37,7 +39,7 @@ El texto escrito directamente en una plantilla es literal. Si escribes un encabe
 | `{developers}` | Desarrolladores. |
 | `{publishers}` | Editores. |
 | `{ageRatings}` | Clasificaciones oficiales por edad. |
-| `{regións}` | Regiones. |
+| `{regions}` | Regiones. |
 | `{categories}` | Lista de categorías. |
 
 Solo los tokens presentes en la plantilla activa necesitan contenido para construir la descripción. Otros campos generados pueden seguir aplicándose a Playnite según la pestaña **Campos**.
@@ -51,11 +53,23 @@ Los tokens de texto tienen opciones corta, media, larga y extralarga independien
 - Larga: tres párrafos.
 - Extralarga: cuatro o cinco párrafos.
 
-La longitud real puede variar según el proveedor y el modelo. Los modelos gratuitos pequenos pueden respetar peor estructuras largas.
+La longitud real puede variar según el proveedor y el modelo. Los modelos gratuitos pequeños pueden respetar peor estructuras largas.
+
+La longitud individual de cada token es una opción avanzada. La opción normal **Longitud** proporciona un punto de partida coherente, mientras que el modo avanzado permite ajustar por separado sinopsis, jugabilidad, notas y otros textos. La longitud del respaldo local de LM Studio/Ollama se configura independientemente del proveedor principal.
 
 ## Plantillas guardadas y reglas
 
-Puedes guardar varias plantillas y restaurar las predeterminadas. Las reglas permiten seleccionar una plantilla según género, plataforma o fuente de biblioteca. Conserva una plantilla activa general como fallback.
+El desplegable superior selecciona la plantilla activa. El editor permite:
+
+- **Nueva**: crear una plantilla personalizada vacía con nombre único.
+- **Duplicar**: copiar la plantilla actual antes de experimentar.
+- Cambiar el nombre editando su campo.
+- **Eliminar**: borrar la plantilla seleccionada después de confirmar.
+- **Restaurar todas**: sustituir la colección por las predeterminadas localizadas después de confirmar; las personalizadas se eliminan.
+
+Un badge identifica plantillas **Predeterminadas**, **Modificadas** o **Personalizadas**. Los cambios se guardan en el modelo de configuración y se hacen permanentes al guardar la ventana de ajustes de Playnite.
+
+Las reglas se encuentran en **Avanzado > Reglas** y permiten seleccionar una plantilla según género, plataforma o fuente de biblioteca. Usa una condición por regla, como muestran las notas, y conserva una plantilla activa general como fallback.
 
 ## Plantilla recomendada solo para sinopsis
 
@@ -63,4 +77,4 @@ Puedes guardar varias plantillas y restaurar las predeterminadas. Las reglas per
 <p>{synopsis}</p>
 ```
 
-Utiliza una sinopsis larga o extralarga, tono enciclopedico o gamer, contexto oficial y una instruccion como: `Centrate exclusivamente en este juego. No lo compares con otros juegos.`
+Utiliza una sinopsis larga o extralarga, tono enciclopédico o gamer, contexto oficial y una instrucción como: `Céntrate exclusivamente en este juego. No lo compares con otros juegos.`

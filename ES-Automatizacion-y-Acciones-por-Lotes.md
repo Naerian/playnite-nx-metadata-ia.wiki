@@ -2,7 +2,7 @@
 
 Metadata AI admite revisión de un juego, lotes de juegos seleccionados, la lista filtrada actual, acciones para campos individuales y procesamiento automático tras importar.
 
-## Menu contextual del juego
+## Menú contextual del juego
 
 Al hacer clic derecho sobre un juego puedes acceder a:
 
@@ -13,7 +13,9 @@ Al hacer clic derecho sobre un juego puedes acceder a:
 
 El modo revisión genera el resultado y abre el flujo de edición de Playnite con los valores propuestos. Los cambios no deben guardarse hasta aceptar la edición.
 
-## Menu Extensiones
+**Previsualizar y elegir cambios de Metadata AI** ofrece un flujo más detallado y no destructivo. Compara los valores actuales y propuestos campo por campo, muestra recomendaciones basadas en procedencia y confianza, y permite seleccionar por separado cambios de metadatos y medios. Las recomendaciones se calculan localmente y no sustituyen la revisión manual.
+
+## Menú Extensiones
 
 El menú **Extensiones > Metadata AI** incluye acciones para:
 
@@ -23,17 +25,25 @@ El menú **Extensiones > Metadata AI** incluye acciones para:
 
 La acción para todos solicita confirmación y se refiere a los juegos visibles en la lista. Los lotes grandes pueden tardar y consumir cuota del proveedor.
 
-## Cancelacion y errores
+## Cancelación y errores
 
 Los diálogos de progreso se pueden cancelar. La cancelación detiene nuevos trabajos y no debe abrir después el selector manual. Los juegos ya completados permanecen actualizados; el resumen diferencia cancelaciones de errores del proveedor o formato.
 
-Los errores de varios juegos aparecen separados en una ventana desplazable y adaptada al tema. Las respuestas JSON del proveedor se transforman en explicaciones más breves.
+Cuando un lote se detiene, alcanza el límite del proveedor o no puede actualizar algunas entradas, la ventana final enumera cada juego no modificado y su causa. Los motivos largos saltan de línea y siguen siendo legibles. Según la acción, pueden utilizarse **Reintentar pendientes**, **Copiar listado** o **Exportar listado** para revisarlos más tarde.
 
-## Importacion de juegos nuevos
+Las respuestas JSON del proveedor se transforman en explicaciones más breves. Un juego puede quedar sin cambios porque el modo de aplicación conservó el valor actual, no existía un resultado fiable, faltaban credenciales o un error anterior detuvo el resto del lote; estos casos se separan cuando es posible.
 
-Activa **Procesar automáticamente juegos recién importados** en la pestaña Importación. Elige metadatos y medios por separado.
+## Previsualizar y aplicar cambios seleccionados
 
-Durante la primera activacion, Metadata AI registra la biblioteca actual como conocida. En actualizaciones posteriores compara los identificadores y procesa solo los juegos nuevos.
+La previsualización consulta al proveedor configurado y puede consumir cuota, pero no escribe nada. Aplicarla reutiliza los resultados generados sin realizar otra petición de IA. Para un solo juego se pueden cambiar los candidatos de portada, icono y fondo antes de aplicar.
+
+Usa **Seleccionar recomendados**, **Seleccionar todo** o **No seleccionar nada** como punto de partida. Revisa los avisos por baja confianza, pérdida de información, descripciones más cortas, conflictos entre fuentes o sustitución de datos existentes.
+
+## Importación de juegos nuevos
+
+Activa **Procesar automáticamente juegos recién importados** en **Biblioteca > Importación**. Elige metadatos y medios por separado.
+
+Durante la primera activación, Metadata AI registra la biblioteca actual como conocida. En actualizaciones posteriores compara los identificadores y procesa solo los juegos nuevos.
 
 La importación automática de medios no pide aceptar cada portada, icono o fondo. Utiliza las reglas automáticas. Configura modos conservadores antes de activarla.
 
@@ -44,3 +54,5 @@ La importación automática de medios no pide aceptar cada portada, icono o fond
 3. Prueba varios juegos representativos de distintas fuentes.
 4. Revisa las reglas de sobrescritura y adición.
 5. Comprueba límites del proveedor y credenciales multimedia.
+
+Después de aplicar cambios, **Avanzado > Mantenimiento > Historial de cambios y recuperación** registra las operaciones recientes de Metadata AI y permite restaurar juegos concretos o una operación completa. La restauración puede sobrescribir modificaciones manuales posteriores en los mismos campos, por lo que conviene revisar primero los campos afectados.

@@ -15,6 +15,8 @@ Playnite renders HTML in game descriptions. Use paragraphs, headings, and lists 
 
 The text you write directly into the template is literal. If you write a Spanish heading, it remains Spanish even when the AI output language is English. Default template headings are localized by the extension, but custom template headings are the user's responsibility.
 
+Generated prose tokens are normalized into valid HTML. Multiple paragraphs are emitted as separate `<p>` elements, and line breaks inside a paragraph use `<br/>`. List-oriented tokens such as features are rendered as lists. This preserves spacing in Playnite even when a provider returns plain text with blank lines.
+
 ## Available tokens
 
 | Token | Content |
@@ -53,9 +55,21 @@ Text tokens have independent short, medium, long, and extra-long settings. For s
 
 Actual length can vary by provider and model. Smaller free models may require a retry or may follow long structures less consistently.
 
+Per-token length is an advanced setting. The normal **Length** choice provides a coherent starting point, while advanced users can tune synopsis, gameplay, notes, and other prose independently. Local LM Studio/Ollama fallback length is configured separately from the main provider.
+
 ## Saved templates and rules
 
-You can save several templates and restore defaults. Template rules can select a template according to genre, platform, or library source. Use one condition per rule as shown by the hints in the settings panel, and keep a general active template as the fallback.
+The selector at the top chooses the active template. The editor supports:
+
+- **New**: create a blank custom template with a unique name.
+- **Duplicate**: copy the current template before experimenting.
+- Rename by editing the template name.
+- **Delete**: remove the selected template after confirmation.
+- **Restore all**: replace the collection with localized defaults after confirmation; custom templates are removed.
+
+A badge identifies **Default**, **Modified**, or **Custom** templates. Changes are stored in the settings model and become permanent when the Playnite settings dialog is saved.
+
+Template rules live under **Advanced > Rules** and can select a template according to genre, platform, or library source. Use one condition per rule as shown by the hints, and keep a general active template as the fallback.
 
 ## Recommended synopsis-only template
 

@@ -21,23 +21,34 @@ Metadata AI supports cloud services, local models, and custom OpenAI-compatible 
 ## Normal provider setup
 
 1. Select the provider preset.
-2. Click **Apply provider**.
+2. Click **Apply provider**. This fills the recommended endpoint and, when changing provider, a compatible default model.
 3. Use **Open provider page** to obtain the required key.
 4. Keep the suggested endpoint unless the provider documentation requires another one.
-5. Enter a valid model identifier.
-6. Click **Test provider**.
+5. Choose a model from the editable list or enter a valid identifier manually.
+6. Use **Refresh models** when the provider account or local server has changed.
+7. Click **Test provider**.
 
 The endpoint editor is an advanced setting. Normal users should use the preset endpoint. Change it only for a custom proxy, self-hosted service, or provider-specific compatibility endpoint.
+
+## Model discovery and custom values
+
+Metadata AI queries the provider's model-list endpoint when the settings page opens and after a provider preset is applied. The refresh button repeats the query on demand. OpenAI-compatible services, Gemini, Anthropic, LM Studio, and Ollama may expose different amounts of information, and account permissions can affect the result.
+
+The model selector remains editable. A previously saved or manually entered model is never removed merely because it is absent from the returned list. Refreshing the list and updating the extension preserve that exact value. Applying the same provider also preserves it; choosing another provider intentionally loads that provider's default.
+
+For Gemini, the list hides embeddings, image/audio models, experimental versions, previews, and redundant version aliases because Metadata AI needs a general text-generation model. A hidden model can still be entered manually.
 
 ## Free and local providers
 
 Free tiers have request, token, daily, or temporary demand limits. They may slow down, reject a request, or change available models. Metadata AI keeps the test button disabled while a request runs and provides progress and cancellation feedback.
 
-LM Studio and Ollama have no external API quota, but generation speed and quality depend on the downloaded model and your PC. Keep the local server running and ensure the model field exactly matches an available model.
+LM Studio and Ollama have no external API quota, but generation speed and quality depend on the downloaded model and your PC. Keep the local server running, load or install the desired model, and refresh the list. A local model name must exactly match the identifier exposed by the server.
 
 ## Usage and limits
 
 The **Usage and limits** panel stores the latest quota or rate-limit information exposed by the provider. Some providers expose remaining credit, while others only return request/token headers or a link to their account dashboard. Refreshing usage may send a minimal request and consume a small amount of quota.
+
+The **Overview** page summarizes the active provider, model, endpoint, enabled fields, templates, media sources, automation, and reliability settings. A provider test result appears as a status badge and does not replace the saved configuration.
 
 ## Factual behavior
 

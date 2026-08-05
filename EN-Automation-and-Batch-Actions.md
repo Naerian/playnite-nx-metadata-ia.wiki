@@ -13,6 +13,8 @@ Right-click a game to access:
 
 Review mode generates the result and opens Playnite's edit workflow with the proposed values loaded. Nothing should be committed until the edit is accepted.
 
+**Preview and choose Metadata AI changes** provides a more detailed, non-destructive workflow. It compares current and proposed values field by field, shows provenance/confidence-based recommendations, and lets you select metadata and media changes independently. Recommendations are calculated locally and do not replace manual review.
+
 ## Extensions menu
 
 The main **Extensions > Metadata AI** menu includes actions for:
@@ -27,11 +29,19 @@ The all-games action asks for confirmation and refers to the games currently vis
 
 Progress dialogs can be cancelled. Cancellation stops scheduling further work and should not open the manual media picker afterwards. Completed games remain updated; the summary distinguishes cancellation from provider or parsing errors.
 
-Errors for multiple games are separated and displayed in a scrollable, theme-aware window. Provider JSON bodies are converted into shorter user-facing explanations.
+When a batch stops, reaches a provider limit, or cannot update some entries, the result window lists every unmodified game and its reason. Long reasons wrap and remain readable. Depending on the action, the window can **Retry pending**, **Copy list**, or **Export list** for later review.
+
+Provider JSON bodies are converted into shorter user-facing explanations. A game may remain unchanged because the apply rule preserved its current value, no reliable result existed, credentials were missing, or a previous error stopped the remaining batch; these cases are reported separately where possible.
+
+## Previewing and applying selected changes
+
+Previewing calls the configured provider and can consume quota, but writes nothing. Applying the preview reuses those generated results without another AI request. For a single game, cover, icon, and background candidates can be changed before applying.
+
+Use **Select recommended**, **Select all**, or **Select none** as a starting point. Review warnings for low confidence, information loss, shorter descriptions, source conflicts, or replacement of existing data.
 
 ## New-game import
 
-Enable **Automatically process newly imported games** in the Import tab. Choose metadata and media independently.
+Enable **Automatically process newly imported games** under **Library > Import**. Choose metadata and media independently.
 
 On the first activation, Metadata AI records the current library as known. Later library updates are compared against that baseline, and only newly detected games are processed.
 
@@ -44,4 +54,6 @@ Automatic media import does not ask the user to accept each cover, icon, and bac
 3. Test several representative games from different sources.
 4. Check overwrite and append rules.
 5. Confirm provider limits and media credentials.
+
+After applying changes, **Advanced > Maintenance > Change history and recovery** records recent Metadata AI operations and can restore selected games or an operation to its previous state. Restoration may overwrite later manual edits to the same fields, so inspect the affected fields first.
 

@@ -6,13 +6,14 @@ Metadata AI ayuda a mantener una biblioteca de Playnite coherente cuando sus jue
 
 - Descripciones HTML construidas con plantillas reutilizables.
 - Géneros, etiquetas, características, categorías, desarrolladores, editores, clasificaciones por edad y regiones.
-- Nombres de ordenación para sagas y secuelas.
+- Asignación de series y nombres de ordenación respaldados por datos estructurados de IGDB cuando están disponibles.
 - Enlaces relevantes del juego.
 - Portadas, iconos y fondos procedentes de varias fuentes.
 - Procesamiento automático de juegos recién importados.
 - Reglas independientes para omitir, rellenar vacíos, añadir o sobrescribir.
+- Simulación de cambios, procedencia, historial, recuperación y auditoría de la biblioteca.
 
-Metadata AI **no genera ilustraciones con IA**. Las imágenes se descargan desde las fuentes multimedia configuradas. Para logos, trailers, microtrailers y contenido adicional dependiente del tema es preferible utilizar Extra Metadata Loader.
+Metadata AI **no genera ilustraciones con IA**. Las portadas, iconos, fondos y logos transparentes opcionales se descargan desde las fuentes configuradas. Los logos se integran con Extra Metadata Loader; los tráileres, microtráilers y demás medios específicos del tema siguen siendo responsabilidad de esa extensión.
 
 ## Instalación desde Playnite
 
@@ -33,8 +34,10 @@ También puedes utilizar el enlace de instalación directa:
 
 ## Antes del primer uso
 
-Como mínimo, configura un proveedor de IA en **Complementos > Configuración de extensiones > Metadata AI > IA**. La generación multimedia es independiente: activa solo las fuentes y tipos que quieras utilizar en la pestaña **Media**.
+El asistente inicial permite elegir un perfil seguro, idioma de salida, proveedor y campos activos sin modificar ningún juego. Las instalaciones existentes conservan su configuración y pueden volver a abrir el asistente desde **Avanzado > Mantenimiento**.
 
-Comienza con un juego y utiliza **Generar y revisar metadatos IA**. Podrás comprobar la respuesta del proveedor y las reglas de los campos antes de procesar una selección grande.
+La configuración se organiza en **Resumen**, **IA**, **Plantillas**, **Media**, **Biblioteca**, **Avanzado** y **Acerca de**. Como mínimo, configura un proveedor en **IA**. La generación multimedia es independiente: activa solo las fuentes y tipos que quieras utilizar en **Media**.
+
+Comienza con un juego y utiliza **Previsualizar y elegir cambios de Metadata AI**. Muestra los valores actuales y propuestos sin escribirlos y permite aplicar solo los cambios seleccionados.
 
 Siguiente: [Inicio rápido](ES-Inicio-Rapido)

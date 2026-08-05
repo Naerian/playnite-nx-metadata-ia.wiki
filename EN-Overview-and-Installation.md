@@ -6,13 +6,14 @@ Metadata AI helps make a Playnite library consistent when its games come from di
 
 - HTML descriptions built from reusable templates.
 - Genres, tags, features, categories, developers, publishers, age ratings, and regions.
-- Sorting names for series and sequels.
+- Series assignment and sorting names backed by structured IGDB data when available.
 - Relevant game links.
 - Covers, icons, and backgrounds from configurable sources.
 - Automatic processing of newly imported games.
 - Per-field rules for skipping, filling empty values, appending, or overwriting.
+- Change simulation, provenance, history, recovery, and library auditing.
 
-Metadata AI does **not** generate AI artwork. Images are downloaded from configured media sources. Logos, trailers, microtrailers, and theme-specific extra media are better handled by Extra Metadata Loader.
+Metadata AI does **not** generate AI artwork. Covers, icons, backgrounds, and optional transparent logos are downloaded from configured media sources. Logo support integrates with Extra Metadata Loader; trailers, microtrailers, and other theme-specific media remain the responsibility of that extension.
 
 ## Installation from Playnite
 
@@ -33,9 +34,11 @@ You can also use the direct installation URI:
 
 ## Before the first run
 
-At minimum, configure an AI provider in **Add-ons > Extension settings > Metadata AI > AI**. Media generation is independent: enable only the sources and media types you want in the **Media** tab.
+The first-time setup assistant can choose a safe profile, output language, AI provider, and enabled fields without modifying any game. Existing installations keep their current settings and can reopen the assistant from **Advanced > Maintenance**.
 
-Start with one game and use **Generate and review AI metadata**. This lets you check the provider output and field rules before processing a larger selection.
+The settings window is organized into **Overview**, **AI**, **Templates**, **Media**, **Library**, **Advanced**, and **About**. At minimum, configure an AI provider in **AI**. Media generation is independent: enable only the sources and media types you want in **Media**.
+
+Start with one game and use **Preview and choose Metadata AI changes**. It shows current and proposed values without writing them, and lets you apply only selected changes.
 
 Next: [Quick start](EN-Quick-Start)
 

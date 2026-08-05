@@ -1,6 +1,10 @@
 # Maintenance, backups, and security
 
-The **Maintenance** tab contains configuration backup and obsolete media cleanup tools.
+**Advanced > Maintenance** contains the setup assistant, configuration backup, obsolete media cleanup, library audit, diagnostics, and change recovery tools. They remain available regardless of whether advanced configuration fields are enabled.
+
+## Setup assistant
+
+Reopen the guided assistant to choose a safe configuration profile, provider, output language, and enabled fields. It only saves settings and never modifies games when it finishes. Existing installations are not reset automatically.
 
 ## Exporting settings
 
@@ -22,12 +26,29 @@ The maintenance scan searches Playnite's game media storage for unreferenced ima
 
 The cleanup deliberately avoids deleting referenced media. As with any library-wide cleanup, keep a Playnite backup when the library is valuable.
 
+## Library audit and selective repair
+
+The audit scans the current library, selected games, or one game for missing enabled metadata fields, broken media references, unreadable images, nearly blank assets, and low resolution. It distinguishes repairable issues from informational items that require review.
+
+Select an issue to inspect its source and details. Metadata can be regenerated when a reliable value is available. Media repair only replaces an image when a clearly better valid candidate exists. Protect important media to keep it visible in reports while preventing automatic replacement.
+
+## Diagnostics
+
+**Export diagnostics** creates a text report with the extension version, Playnite path, enabled sources, and relevant settings. API keys and secrets are deliberately omitted. Attach this report to a private or public bug report only after checking any paths or library information you consider sensitive.
+
+## Change history and recovery
+
+Metadata AI records the latest 20 operations with affected games, changed fields, provenance, and media backups where needed. Open the complete history, the history for selected games, or one game's history from its context menu.
+
+An operation or game can be restored to its previous Metadata AI state. Recovery can overwrite later manual edits to the same fields. Clearing history also removes its recovery media backups and cannot be undone.
+
 ## Credential storage
 
 - Provider and media keys are stored through the extension settings.
 - Secret values are protected with DPAPI rather than left as readable plain text.
 - Password fields hide values in the settings UI.
 - The extension never makes consumer subscriptions usable as API credit.
+- Diagnostics and normal logs omit API keys and secrets.
 
 ## Privacy considerations
 

@@ -6,6 +6,7 @@ Metadata AI obtiene ilustraciones existentes; no genera imágenes mediante IA. P
 
 | Fuente | Credenciales | Contenido habitual |
 | --- | --- | --- |
+| Integración de biblioteca de origen | Depende del plugin de biblioteca de Playnite | Medios o contexto factual expuesto por la integración que importó el juego. |
 | Recursos públicos de Steam | Ninguna | Portadas, iconos y fondos hero. |
 | Capturas de Steam | Ninguna | Fondos alternativos. |
 | PlayStation Store | Ninguna | Portadas y fondos de tienda. |
@@ -13,23 +14,29 @@ Metadata AI obtiene ilustraciones existentes; no genera imágenes mediante IA. P
 | Epic Store | Ninguna | Portadas y fondos de tienda. |
 | SteamGridDB | API key | Portadas, iconos y héroes de comunidad. |
 | RAWG | API key | Imagen principal y capturas. |
-| MobyGames | API key | Portadas y capturas historicas. |
+| MobyGames | API key | Portadas y capturas históricas. |
 | IGDB | Twitch Client ID y Client Secret | Portadas, artworks y capturas. |
 
 Si una fuente activa necesita credenciales y no las tiene, se omite. Las tiendas pueden depender de la región, cambiar su web o rechazar lecturas automatizadas; en ese caso se utiliza la siguiente fuente.
+
+Cada fuente aparece como un panel cerrado con un badge de estado. Abre solo la que necesites configurar. El progreso de la prueba y su resultado se muestran dentro del mismo panel, por lo que siguen visibles aunque la lista sea larga. Una conexión correcta sin candidatos significa que la fuente respondió, pero el juego de prueba no coincidió con los criterios actuales.
+
+Las integraciones de origen pueden activarse para medios, contexto de IA y metadatos factuales estrictos. Metadata AI detecta plugins de biblioteca compatibles y permite desactivar integraciones concretas sin modificar la propia biblioteca.
 
 ## Prioridad de fuentes
 
 Configura una lista ordenada distinta para portadas, iconos y fondos. El overlay solo muestra fuentes activas. En lotes automáticos, Metadata AI sigue ese orden y usa el fallback cuando una fuente no ofrece un candidato fiable.
 
-La coincidencia descarta títulos debiles para evitar aplicar arte de otro juego. Los alias eliminan sufijos habituales de edición, como `(Classic)`, sin codificar juegos concretos.
+La coincidencia descarta títulos débiles para evitar aplicar arte de otro juego. Los alias eliminan sufijos habituales de edición, como `(Classic)`, sin codificar juegos concretos.
 
 ## Flujo manual y automático
 
 - Un juego: se muestra un selector. Pulsa una tarjeta para seleccionarla, consulta origen y resolución, abre la imagen en el navegador si quieres y aplica todos los cambios una sola vez.
 - Varios juegos o importación automática: la extensión selecciona según las reglas sin abrir un selector para cada juego.
 
-Usa **Cargar más** para solicitar otra página cuando la API admita páginacion.
+Usa **Cargar más** para solicitar otra página cuando la API admita paginación.
+
+En **Media > Descargas**, portadas, iconos y fondos tienen interruptores, modos de aplicación, formatos y prioridades independientes. **Buscar todos los medios** ejecuta conjuntamente todos los tipos activos. **Media > Calidad** contiene los ajustes de clasificación, recorte, compresión, seguridad y reparación.
 
 ## Formatos y tamaño final
 
@@ -40,15 +47,27 @@ Los fondos admiten original, Steam hero, Full HD, QHD y 4K. El valor seleccionad
 ## Prioridad automática y calidad
 
 - Prioridad por fuente favorece la primera fuente válida.
-- Prioridad por resolución favorece los candidatos con más pixeles útiles para el recorte.
-- Calidad estricta descarta candidatos que necesiten ampliacion después del recorte.
+- Prioridad por resolución favorece los candidatos con más píxeles útiles para el recorte.
+- Calidad estricta descarta candidatos que necesiten ampliación después del recorte.
 
 La calidad JPEG controla compresión y espacio en disco sin cambiar las dimensiones finales.
 
+## Logos de Extra Metadata Loader
+
+Metadata AI puede buscar opcionalmente logos transparentes en SteamGridDB y guardarlos para Extra Metadata Loader. Requisitos:
+
+- Extra Metadata Loader debe estar instalado.
+- SteamGridDB debe estar activo y tener una API key válida en **Media > Fuentes**.
+- Debe activarse **Búsqueda y almacenamiento opcional de logos para Extra Metadata Loader** en **Media > Descargas**.
+
+El menú contextual del juego mostrará **Buscar logo para Extra Metadata Loader**. El logo elegido se descarga en `ExtraMetadata/games` y Metadata AI solicita a Extra Metadata Loader que refresque los temas compatibles. Los logos no se generan con IA ni forman parte de los lotes automáticos de portada, icono y fondo.
+
 ## Recorte
 
-El origen de recorte indica que parte se conserva cuando la proporción de origen no coincide con el destino. Se puede elegir centro, arriba, abajo, izquierda o derecha. El selector manual de fondos también muestra este ajuste con etiqueta y explicacion.
+El origen de recorte indica qué parte se conserva cuando la proporción de origen no coincide con el destino. Se puede elegir centro, arriba, abajo, izquierda o derecha. El selector manual de fondos también muestra este ajuste con etiqueta y explicación.
 
 ## Candidatos rotos o ausentes
 
 Metadata AI valida el recurso remoto antes de aplicarlo y omite URL inexistentes/404. En automático, una fuente fallida debe dar paso a la siguiente. Si no existe una imagen fiable, el juego no se modifica y el resumen explica el problema.
+
+La auditoría de biblioteca puede detectar archivos ausentes, imágenes ilegibles, recursos casi vacíos y baja resolución. Los medios pueden protegerse para que la reparación selectiva informe del problema, pero nunca sustituya ese campo del juego hasta desbloquearlo.

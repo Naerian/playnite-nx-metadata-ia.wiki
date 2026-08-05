@@ -2,21 +2,24 @@
 
 This setup is intended to produce useful results without overwriting an existing library too aggressively.
 
+On a new installation, the setup assistant provides safe starting profiles. Finishing the assistant only saves settings; it never edits games. You can reopen it later from **Advanced > Maintenance**.
+
 ## 1. Configure the AI provider
 
 1. Open **Add-ons > Extension settings > Metadata AI > AI**.
 2. Select a provider.
-3. Click **Apply provider** to load its recommended endpoint and model.
+3. Click **Apply provider** to load its recommended endpoint and model. Applying the same provider preserves a custom model; changing provider selects a compatible default.
 4. Open the provider page, create an API key if needed, and paste it into **API key**.
-5. Select the output language.
-6. Enable official store context when you want the AI to normalize factual source material.
-7. Test the provider and save the settings.
+5. Choose a model from the editable list. Use **Refresh models** if the account or local server changed; a manually entered value is preserved even if it is not returned by the provider.
+6. Select the output language.
+7. Enable official store context when you want the AI to normalize factual source material.
+8. Test the provider and save the settings.
 
 For free cloud use, start with Groq or Gemini. For private local use without external quotas, use LM Studio or Ollama.
 
 ## 2. Choose a description template
 
-Open **Templates**, select a saved template, and adjust it with the available tokens. Playnite supports HTML descriptions, for example:
+Open **Templates**, select a saved template, and adjust it with the available tokens. You can create, duplicate, rename, delete, or restore templates; the status badge identifies default, modified, and custom entries. Playnite supports HTML descriptions, for example:
 
 ```html
 <p>{synopsis}</p>
@@ -27,7 +30,7 @@ If you only want a description, a long synopsis is usually clearer than combinin
 
 ## 3. Review field behavior
 
-Open **Fields** and decide what happens for every field:
+Open **Library > Fields** and decide what happens for every field. **Set all fields** applies one mode to every row before you fine-tune exceptions:
 
 - **Skip**: do not generate or apply the field.
 - **Fill empty only**: preserve an existing value.
@@ -38,13 +41,13 @@ Keep developers and publishers limited to one item unless you explicitly want co
 
 ## 4. Try one game
 
-Right-click a game and choose **Metadata AI > Generate and review AI metadata**. Review the generated data in Playnite's edit workflow before saving it.
+Right-click a game and choose **Metadata AI > Preview and choose Metadata AI changes**. The preview marks changes as recommended, review, or safer to keep, but the final choice remains yours. It can also preview cover, icon, and background candidates for one game.
 
-Use **Generate and apply AI metadata** only when you are comfortable with your field rules.
+Previewing may consume provider quota, but it does not write to the library. Applying the selected result reuses the generated data without calling the provider again.
 
 ## 5. Configure media separately
 
-In **Media**, enable covers, icons, and backgrounds independently. Activate the sources you want and arrange a separate priority for each media type.
+In **Media**, enable covers, icons, and backgrounds independently. Configure credentials and tests under **Sources**, apply modes and formats under **Downloads**, and selection rules under **Quality**. Use **Search all media** when the same operation should cover every enabled media kind.
 
 For one game, Metadata AI shows a candidate picker. For several games, it automatically selects the best valid candidate according to your source, matching, format, resolution, crop, and quality settings.
 

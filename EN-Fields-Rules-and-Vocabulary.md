@@ -1,6 +1,6 @@
 # Fields, rules, and vocabulary
 
-Every field has independent generation, apply, and maximum-item controls. This is the main protection against unwanted library changes.
+Every row under **Library > Fields** has independent generation, apply, and maximum-item controls. This is the main protection against unwanted library changes. **Set all fields** applies one mode to all rows as a starting point; individual rows can then be adjusted.
 
 ## Apply modes
 
@@ -29,7 +29,7 @@ Tags, categories, genres, and features can become fragmented when equivalent ter
 
 Vocabulary memory learns previously accepted terms and asks later generations to prefer them. It helps avoid variants such as `Shooter`, `Shooting`, and `Shooting game` in the same language.
 
-The vocabulary can be reviewed and edited in settings. Keep distinct vocabularies for different output languages.
+The vocabulary can be reviewed and edited under **Advanced > Rules**. It is intentionally hidden from the normal workflow because most users only need the automatic behavior. Keep distinct vocabularies for different output languages.
 
 ## Language policy
 
@@ -39,9 +39,15 @@ The vocabulary can be reviewed and edited in settings. Keep distinct vocabularie
 - URLs remain unchanged.
 - Official rating brands remain unchanged.
 
-## Sorting names
+## Series and sorting names
 
-Sorting names can group series and order sequels using a stable base title plus a numeric sequence where the title provides enough evidence. Review unusual spin-offs, remakes, subtitles, and anthology naming manually.
+When **Series** or **Sorting name** is requested, Metadata AI can use IGDB as a structured factual source. Configure the IGDB/Twitch Client ID and Client Secret under **Media > Sources**. The lookup matches title, release year, and alternative names, then inspects collections or franchises and their principal base-game releases.
+
+Sorting positions follow the real chronological sequence returned by IGDB, not only the games currently present in the Playnite library. If the library contains entries 2 and 5 of a longer series, their sorting names can retain positions 2 and 5 instead of being renumbered 1 and 2.
+
+The extension does not hardcode individual series and does not invent a position when the evidence is ambiguous. Spin-offs, remakes, expansions, editions, and anthology entries are excluded or left for review when they cannot be placed safely. Existing values are preserved according to the apply mode, and batch results explain whether IGDB was not configured, found no reliable title/group, or could not determine an order.
+
+The **Field accuracy notes** panel summarizes fields that benefit from strict limits or factual verification. Use **Fill empty only** for a curated library and preview uncertain series changes before applying them.
 
 ## Links
 
