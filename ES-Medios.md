@@ -7,17 +7,22 @@ Metadata AI obtiene ilustraciones existentes; no genera imágenes mediante IA. P
 | Fuente | Credenciales | Contenido habitual |
 | --- | --- | --- |
 | Integración de biblioteca de origen | Depende del plugin de biblioteca de Playnite | Medios o contexto factual expuesto por la integración que importó el juego. |
-| Recursos públicos de Steam | Ninguna | Portadas, iconos y fondos hero. |
+| Recursos públicos de Steam CDN | Ninguna | Portadas, iconos y fondos hero. |
 | Capturas de Steam | Ninguna | Fondos alternativos. |
 | PlayStation Store | Ninguna | Portadas y fondos de tienda. |
 | Xbox Store | Ninguna | Portadas y fondos de tienda. |
 | Epic Store | Ninguna | Portadas y fondos de tienda. |
 | SteamGridDB | API key | Portadas, iconos y héroes de comunidad. |
 | RAWG | API key | Imagen principal y capturas. |
+| Wallhaven | Ninguna | Fallback opcional de fondos SFW en 16:9. |
+| ScreenScraper | Cuenta de ScreenScraper y credenciales de desarrollador para la API | Portadas, iconos, capturas, fan art y otros recursos; especialmente útil para juegos emulados y retro. |
+| Giant Bomb | API key | Portadas y arte promocional/de fondo; útil para juegos poco conocidos, descatalogados o mods independientes. |
 | MobyGames | API key | Portadas y capturas históricas. |
 | IGDB | Twitch Client ID y Client Secret | Portadas, artworks y capturas. |
 
-Si una fuente activa necesita credenciales y no las tiene, se omite. Las tiendas pueden depender de la región, cambiar su web o rechazar lecturas automatizadas; en ese caso se utiliza la siguiente fuente.
+Si una fuente activa necesita credenciales y no las tiene, se omite. ScreenScraper necesita tanto las credenciales de la cuenta como las credenciales de desarrollador emitidas para su API; Metadata AI no incluye una clave de desarrollador compartida. Las tiendas pueden depender de la región, cambiar su web o rechazar lecturas automatizadas; en ese caso se utiliza la siguiente fuente.
+
+Wallhaven busca únicamente fondos SFW en formato 16:9. Primero utiliza la resolución de fondo seleccionada como filtro y, si no hay coincidencias exactas, vuelve a buscar sin una resolución mínima para que el arte a pantalla completa de menor resolución pueda revisarse.
 
 Cada fuente aparece como un panel cerrado con un badge de estado. Abre solo la que necesites configurar. El progreso de la prueba y su resultado se muestran dentro del mismo panel, por lo que siguen visibles aunque la lista sea larga. Una conexión correcta sin candidatos significa que la fuente respondió, pero el juego de prueba no coincidió con los criterios actuales.
 
@@ -31,12 +36,12 @@ La coincidencia descarta títulos débiles para evitar aplicar arte de otro jueg
 
 ## Flujo manual y automático
 
-- Un juego: se muestra un selector. Pulsa una tarjeta para seleccionarla, consulta origen y resolución, abre la imagen en el navegador si quieres y aplica todos los cambios una sola vez.
+- Un juego: se muestra un selector. Cada pestaña de medio tiene su propia búsqueda editable y un selector de formato o resolución. La búsqueda parte del título del juego tras aplicar los términos excluidos configurados para ese medio, pero puede ajustarse manualmente antes de pulsar **Buscar**. Pulsa una tarjeta para seleccionarla, consulta origen y resolución, abre la imagen en el navegador si quieres y aplica todos los cambios una sola vez.
 - Varios juegos o importación automática: la extensión selecciona según las reglas sin abrir un selector para cada juego.
 
 Usa **Cargar más** para solicitar otra página cuando la API admita paginación.
 
-En **Media > Descargas**, portadas, iconos y fondos tienen interruptores, modos de aplicación, formatos y prioridades independientes. **Buscar todos los medios** ejecuta conjuntamente todos los tipos activos. **Media > Calidad** contiene los ajustes de clasificación, recorte, compresión, seguridad y reparación.
+En **Media > Descargas**, portadas, iconos y fondos tienen interruptores, modos de aplicación, formatos, términos excluidos para la búsqueda y prioridades independientes. **Buscar todos los medios** ejecuta conjuntamente todos los tipos activos. **Media > Calidad** contiene los ajustes de clasificación, recorte, compresión, seguridad y reparación.
 
 ## Formatos y tamaño final
 

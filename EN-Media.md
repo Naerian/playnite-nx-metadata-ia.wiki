@@ -7,17 +7,22 @@ Metadata AI fetches existing artwork; it does not create AI images. Covers, icon
 | Source | Credentials | Typical assets |
 | --- | --- | --- |
 | Origin library integration | Depends on the Playnite library plugin | Media or factual context exposed by the integration that imported the game. |
-| Steam public assets | None | Covers, icons, and hero backgrounds. |
+| Steam CDN public assets | None | Covers, icons, and hero backgrounds. |
 | Steam screenshots | None | Alternative backgrounds. |
 | PlayStation Store | None | Store covers and backgrounds. |
 | Xbox Store | None | Store covers and backgrounds. |
 | Epic Store | None | Store covers and backgrounds. |
 | SteamGridDB | API key | Community covers, icons, and heroes. |
 | RAWG | API key | Main images and screenshots. |
+| Wallhaven | None | Optional SFW, 16:9 background fallback. |
+| ScreenScraper | ScreenScraper account and developer API credentials | Covers, icons, screenshots, fan art and other artwork, especially useful for emulated and retro games. |
+| Giant Bomb | API key | Covers and promotional/background artwork, useful for obscure, delisted, or standalone mod games. |
 | MobyGames | API key | Covers and historical screenshots. |
 | IGDB | Twitch Client ID and Client Secret | Covers, artworks, and screenshots. |
 
-If an enabled credential-based source has no key, it is skipped. Store pages can change, be region-dependent, or reject automated access; the next configured source is then used.
+If an enabled credential-based source has no key, it is skipped. ScreenScraper needs both the account credentials and the developer credentials issued for its API; Metadata AI does not include a shared developer key. Store pages can change, be region-dependent, or reject automated access; the next configured source is then used.
+
+Wallhaven searches only SFW 16:9 wallpapers. It first uses the selected background resolution as a filter and, when no exact result exists, retries without a minimum resolution so fullscreen artwork remains available for review.
 
 Each source appears as a collapsed panel with a status badge. Open only the source you need to configure. Test progress and the final result are displayed inside that source panel, so they remain visible even in a long list. A successful connection with no candidates means that the source responded but the test game did not match the current criteria.
 
@@ -31,12 +36,12 @@ Matching rejects weak title results rather than applying artwork from a differen
 
 ## Manual and automatic workflows
 
-- One game: candidates are shown in a picker. Click a tile to select it, inspect origin and resolution, optionally open it in a browser, then apply all chosen changes once.
+- One game: candidates are shown in a picker. Each media tab has its own editable search query and a format/resolution selector. The query starts from the game title after applying the excluded terms configured for that media type, but can be refined manually before pressing **Search**. Click a tile to select it, inspect origin and resolution, optionally open it in a browser, then apply all chosen changes once.
 - Multiple games or automatic import: the extension selects candidates according to the configured rules without opening a picker for every game.
 
 Use **Load more** to request another page of candidates when a source supports pagination.
 
-Under **Media > Downloads**, covers, icons, and backgrounds have independent download switches, apply modes, output formats, and source-priority controls. **Search all media** runs all enabled media kinds together. **Media > Quality** contains ranking, crop, compression, safety, and repair settings.
+Under **Media > Downloads**, covers, icons, and backgrounds have independent download switches, apply modes, output formats, excluded search terms, and source-priority controls. **Search all media** runs all enabled media kinds together. **Media > Quality** contains ranking, crop, compression, safety, and repair settings.
 
 ## Formats and final size
 
