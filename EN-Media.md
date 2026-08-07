@@ -36,7 +36,7 @@ Matching rejects weak title results rather than applying artwork from a differen
 
 ## Manual and automatic workflows
 
-- One game: candidates are shown in a picker. Each media tab has its own editable search query and a format/resolution selector. The query starts from the game title after applying the excluded terms configured for that media type, but can be refined manually before pressing **Search**. Click a tile to select it, inspect origin and resolution, optionally open it in a browser, then apply all chosen changes once.
+- One game: candidates are shown in a picker. Each media tab has its own editable search query and a format/resolution selector. The query starts from the game title after applying the excluded terms configured for that media type, but can be refined manually before pressing **Search**. You can instead paste a direct HTTP or HTTPS image URL and press **Preview URL**. Metadata AI validates that it is an image, then shows it as the only candidate and applies the usual crop, resizing and output rules. Clearing the URL restores the candidates already loaded from the configured sources. Click a tile to select it, inspect origin and resolution, optionally open it in a browser, then apply all chosen changes once.
 - Multiple games or automatic import: the extension selects candidates according to the configured rules without opening a picker for every game.
 
 Use **Load more** to request another page of candidates when a source supports pagination.

@@ -36,7 +36,7 @@ La coincidencia descarta títulos débiles para evitar aplicar arte de otro jueg
 
 ## Flujo manual y automático
 
-- Un juego: se muestra un selector. Cada pestaña de medio tiene su propia búsqueda editable y un selector de formato o resolución. La búsqueda parte del título del juego tras aplicar los términos excluidos configurados para ese medio, pero puede ajustarse manualmente antes de pulsar **Buscar**. Pulsa una tarjeta para seleccionarla, consulta origen y resolución, abre la imagen en el navegador si quieres y aplica todos los cambios una sola vez.
+- Un juego: se muestra un selector. Cada pestaña de medio tiene su propia búsqueda editable y un selector de formato o resolución. La búsqueda parte del título del juego tras aplicar los términos excluidos configurados para ese medio, pero puede ajustarse manualmente antes de pulsar **Buscar**. Como alternativa, puedes pegar una URL HTTP o HTTPS directa de una imagen y pulsar **Previsualizar URL**. Metadata AI valida que sea una imagen, la muestra como único candidato y le aplica las reglas habituales de recorte, redimensionado y salida. Al borrar la URL, se restauran los candidatos ya cargados desde las fuentes configuradas. Pulsa una tarjeta para seleccionarla, consulta origen y resolución, abre la imagen en el navegador si quieres y aplica todos los cambios una sola vez.
 - Varios juegos o importación automática: la extensión selecciona según las reglas sin abrir un selector para cada juego.
 
 Usa **Cargar más** para solicitar otra página cuando la API admita paginación.
