@@ -19,14 +19,14 @@ Para un servicio gratuito en la nube, empieza con Groq o Gemini. Para uso privad
 
 ## 2. Elige una plantilla de descripción
 
-Abre **Plantillas**, selecciona una plantilla guardada y adáptala mediante los tokens disponibles. Puedes crear, duplicar, renombrar, eliminar o restaurar plantillas; el badge indica si son predeterminadas, modificadas o personalizadas. Playnite admite descripciones HTML, por ejemplo:
+Abre **Plantillas**, selecciona una plantilla guardada y adáptala mediante los tokens disponibles. La tabla de tokens incluye un botón **Copiar** en cada fila. Las filas indexadas copian `{feature_1}` o `{similar_game_1}`; añade `{feature_2}`, `{similar_game_2}`, etc. según necesites. Puedes crear, duplicar, renombrar, eliminar o restaurar plantillas; el badge indica si son predeterminadas, modificadas o personalizadas. Playnite admite descripciones HTML, por ejemplo:
 
 ```html
 <p>{synopsis}</p>
 {features}
 ```
 
-Si solo quieres una descripción, una sinopsis larga suele ser más clara que combinar varios tokens de resumen parecidos.
+Si solo quieres una descripción, una sinopsis larga suele ser más clara que combinar varios tokens de resumen parecidos. Después de cambiar una plantilla, pon **Descripción** en **Sobrescribir** (o borra el texto actual) si el campo está en **Solo si está vacío**; si no, Playnite conserva la descripción existente.
 
 ## 3. Revisa el comportamiento de los campos
 
@@ -47,7 +47,7 @@ La previsualización puede consumir cuota del proveedor, pero no escribe en la b
 
 ## 5. Configura los medios por separado
 
-En **Media**, activa portadas, iconos y fondos de forma independiente. Configura credenciales y pruebas en **Fuentes**, modos y formatos en **Descargas**, y reglas de selección en **Calidad**. Usa **Buscar todos los medios** para cubrir en una sola acción todos los tipos activos.
+En **Media**, activa portadas, iconos y fondos de forma independiente. Configura credenciales y pruebas en la pestaña superior **Fuentes**, modos y formatos en **Media > Descargas**, y reglas de selección en **Media > Calidad**. Usa **Buscar todos los medios** para cubrir en una sola acción todos los tipos activos.
 
 Con un solo juego, Metadata AI muestra un selector de candidatos. Con varios juegos, elige automáticamente el mejor resultado válido según la fuente, coincidencia, formato, resolución, recorte y calidad.
 

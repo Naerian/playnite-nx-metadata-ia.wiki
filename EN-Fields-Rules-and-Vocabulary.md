@@ -41,7 +41,7 @@ The vocabulary can be reviewed and edited under **Advanced > Rules**. It is inte
 
 ## Series and sorting names
 
-When **Series** or **Sorting name** is requested, Metadata AI can use IGDB as a structured factual source. Configure the IGDB/Twitch Client ID and Client Secret under **Media > Sources**. The lookup matches title, release year, and alternative names, then inspects collections or franchises and their principal base-game releases.
+When **Series** or **Sorting name** is requested, Metadata AI can use IGDB as a structured factual source. Configure the IGDB/Twitch Client ID and Client Secret under **Sources**. The lookup matches title, release year, and alternative names, then inspects collections or franchises and their principal base-game releases.
 
 Sorting positions follow the real chronological sequence returned by IGDB, not only the games currently present in the Playnite library. If the library contains entries 2 and 5 of a longer series, their sorting names can retain positions 2 and 5 instead of being renumbered 1 and 2.
 

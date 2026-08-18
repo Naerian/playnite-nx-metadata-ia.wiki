@@ -36,7 +36,7 @@ También puedes utilizar el enlace de instalación directa:
 
 El asistente inicial permite elegir un perfil seguro, idioma de salida, proveedor y campos activos sin modificar ningún juego. Las instalaciones existentes conservan su configuración y pueden volver a abrir el asistente desde **Avanzado > Mantenimiento**.
 
-La configuración se organiza en **Resumen**, **IA**, **Plantillas**, **Media**, **Biblioteca**, **Avanzado** y **Acerca de**. Como mínimo, configura un proveedor en **IA**. La generación multimedia es independiente: activa solo las fuentes y tipos que quieras utilizar en **Media**.
+La configuración se organiza en **Resumen**, **IA**, **Plantillas**, **Fuentes**, **Media**, **Biblioteca**, **Avanzado** y **Acerca de**. Como mínimo, configura un proveedor en **IA**. La generación multimedia es independiente: activa las fuentes en **Fuentes** y los tipos que quieras utilizar en **Media**.
 
 Comienza con un juego y utiliza **Previsualizar y elegir cambios de Metadata AI**. Muestra los valores actuales y propuestos sin escribirlos y permite aplicar solo los cambios seleccionados.
 

@@ -33,8 +33,8 @@ Los tokens de prosa generada se normalizan como HTML válido. Los distintos pár
 | `{similarGames}` | Comparaciones; omite este token si no quieres nombrar otros juegos. |
 | `{notes}` | Información editorial adicional. |
 | `{features}` | Lista concisa de características (todas en un bloque). |
-| `{feature_1}`, `{feature_2}`, … | Característica individual por posición. |
-| `{similar_game_1}`, `{similar_game_2}`, … | Nombre de juego similar individual por posición. |
+| `{feature_N}` | Una característica en el índice N (empezando en 1). **Copiar** en la tabla inserta `{feature_1}`; añade `{feature_2}`, `{feature_3}`, … según necesites. Los huecos no usados se eliminan. |
+| `{similar_game_N}` | Un nombre de juego similar en el índice N. **Copiar** inserta `{similar_game_1}`. Si estos tokens están en la plantilla, Metadata AI pide varios títulos comparables. |
 | `{recommendedFor}` | Perfil de jugador recomendado. |
 | `{genres}` | Lista de géneros. |
 | `{tags}` | Lista de etiquetas. |
@@ -44,7 +44,7 @@ Los tokens de prosa generada se normalizan como HTML válido. Los distintos pár
 | `{regions}` | Regiones. |
 | `{categories}` | Lista de categorías. |
 
-Solo los tokens presentes en la plantilla activa necesitan contenido para construir la descripción. Otros campos generados pueden seguir aplicándose a Playnite según la pestaña **Campos**.
+Solo los tokens presentes en la plantilla activa necesitan contenido para construir la descripción. Otros campos generados pueden seguir aplicándose a Playnite según la pestaña **Campos**. Usa **Copiar** en la tabla de tokens en lugar de escribir los placeholders a mano.
 
 ## Tokens indexados
 
@@ -56,7 +56,7 @@ Solo los tokens presentes en la plantilla activa necesitan contenido para constr
 
 Cuando la plantilla contiene tokens de características indexados, la IA recibe la instrucción de generar al menos ese número de elementos. Los tokens `{feature_N}` que superen el número de características generadas se eliminan automáticamente.
 
-`{similar_game_1}`, `{similar_game_2}`, … funcionan igual para los nombres de juegos similares. Al usar estos tokens la IA devuelve una lista real de nombres individuales, más fiable que dividir el texto libre de `{similarGames}`. El token `{similarGames}` sigue disponible para comparaciones en formato prosa.
+`{similar_game_1}`, `{similar_game_2}`, … funcionan igual para los nombres de juegos similares. Al usar estos tokens la IA devuelve una lista real de nombres individuales (normalmente entre tres y seis títulos comparables), más fiable que dividir el texto libre de `{similarGames}`. El token `{similarGames}` sigue disponible para comparaciones en formato prosa. Si pegas la etiqueta de la tabla `{feature_N}` o `{similar_game_N}` (letra N), Metadata AI la trata como el primer hueco indexado.
 
 ## Longitud de tokens
 

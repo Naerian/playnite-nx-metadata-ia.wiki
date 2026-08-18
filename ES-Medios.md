@@ -1,6 +1,6 @@
 # Medios
 
-Metadata AI obtiene ilustraciones existentes; no genera imágenes mediante IA. Portadas, iconos y fondos se configuran de forma independiente.
+Metadata AI obtiene ilustraciones existentes; no genera imágenes mediante IA. Portadas, iconos y fondos se configuran de forma independiente. Activa fuentes y credenciales en la pestaña **Fuentes**; **Media** controla qué descargar y cómo procesarlo.
 
 ## Fuentes
 
@@ -62,7 +62,7 @@ La calidad JPEG controla compresión y espacio en disco sin cambiar las dimensio
 Metadata AI puede buscar opcionalmente logos transparentes en SteamGridDB y guardarlos para Extra Metadata Loader. Requisitos:
 
 - Extra Metadata Loader debe estar instalado.
-- SteamGridDB debe estar activo y tener una API key válida en **Media > Fuentes**.
+- SteamGridDB debe estar activo y tener una API key válida en **Fuentes**.
 - Debe activarse **Búsqueda y almacenamiento opcional de logos para Extra Metadata Loader** en **Media > Descargas**.
 
 El menú contextual del juego mostrará **Buscar logo para Extra Metadata Loader**. El logo elegido se descarga en `ExtraMetadata/games` y Metadata AI solicita a Extra Metadata Loader que refresque los temas compatibles. Los logos no se generan con IA ni forman parte de los lotes automáticos de portada, icono y fondo.

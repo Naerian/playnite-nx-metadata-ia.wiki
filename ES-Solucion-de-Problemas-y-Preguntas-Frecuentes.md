@@ -56,7 +56,7 @@ El preset indica el tamaño final, no la resolución máxima de origen. Una fuen
 
 ## La serie o el orden de nombre quedan vacíos
 
-Configura las credenciales de IGDB en **Media > Fuentes** y prueba la fuente. La consulta necesita identificar el título con fiabilidad y encontrar una colección o franquicia utilizable. El juego puede quedar sin cambios si es un spin-off, remake, expansión, antología o edición ambigua que no puede situarse con seguridad entre los lanzamientos principales.
+Configura las credenciales de IGDB en **Fuentes** y prueba la fuente. La consulta necesita identificar el título con fiabilidad y encontrar una colección o franquicia utilizable. El juego puede quedar sin cambios si es un spin-off, remake, expansión, antología o edición ambigua que no puede situarse con seguridad entre los lanzamientos principales.
 
 El resultado del lote muestra la causa concreta. Metadata AI prefiere dejar el campo vacío o conservar el valor actual antes que inventar una posición en la serie.
 
@@ -67,6 +67,10 @@ La ventana final enumera los juegos no modificados y sus causas. Usa **Reintenta
 ## No aparece la acción de logos de Extra Metadata Loader
 
 Instala Extra Metadata Loader, configura una API key válida de SteamGridDB y activa la integración de logos en **Media > Descargas**. Reinicia o refresca Playnite si Extra Metadata Loader se instaló mientras Playnite estaba abierto. Los logos se ofrecen como acción individual por juego y no se generan mediante IA.
+
+## He editado la plantilla pero el juego sigue mostrando la descripción antigua
+
+**Solo si está vacío** conserva la descripción existente de Playnite. Pon **Descripción** en **Sobrescribir**, o borra el texto actual, y vuelve a generar. **Generar y revisar** sí muestra la salida de la plantilla nueva aunque el modo sea solo si está vacío.
 
 ## ¿Dónde informo de un error?
 

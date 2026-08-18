@@ -19,14 +19,14 @@ For free cloud use, start with Groq or Gemini. For private local use without ext
 
 ## 2. Choose a description template
 
-Open **Templates**, select a saved template, and adjust it with the available tokens. You can create, duplicate, rename, delete, or restore templates; the status badge identifies default, modified, and custom entries. Playnite supports HTML descriptions, for example:
+Open **Templates**, select a saved template, and adjust it with the available tokens. The token table includes a **Copy** button for each token. Indexed rows copy `{feature_1}` or `{similar_game_1}`; add `{feature_2}`, `{similar_game_2}`, and so on as needed. You can create, duplicate, rename, delete, or restore templates; the status badge identifies default, modified, and custom entries. Playnite supports HTML descriptions, for example:
 
 ```html
 <p>{synopsis}</p>
 {features}
 ```
 
-If you only want a description, a long synopsis is usually clearer than combining several overlapping summary tokens.
+If you only want a description, a long synopsis is usually clearer than combining several overlapping summary tokens. After you change a template, set **Description** to **Overwrite** (or clear the current text) if the field is **Fill empty only**; otherwise Playnite keeps the existing description.
 
 ## 3. Review field behavior
 
@@ -47,7 +47,7 @@ Previewing may consume provider quota, but it does not write to the library. App
 
 ## 5. Configure media separately
 
-In **Media**, enable covers, icons, and backgrounds independently. Configure credentials and tests under **Sources**, apply modes and formats under **Downloads**, and selection rules under **Quality**. Use **Search all media** when the same operation should cover every enabled media kind.
+In **Media**, enable covers, icons, and backgrounds independently. Configure credentials and tests under the top-level **Sources** tab, apply modes and formats under **Media > Downloads**, and selection rules under **Media > Quality**. Use **Search all media** when the same operation should cover every enabled media kind.
 
 For one game, Metadata AI shows a candidate picker. For several games, it automatically selects the best valid candidate according to your source, matching, format, resolution, crop, and quality settings.
 

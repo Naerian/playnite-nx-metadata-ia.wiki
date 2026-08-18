@@ -36,7 +36,7 @@ You can also use the direct installation URI:
 
 The first-time setup assistant can choose a safe profile, output language, AI provider, and enabled fields without modifying any game. Existing installations keep their current settings and can reopen the assistant from **Advanced > Maintenance**.
 
-The settings window is organized into **Overview**, **AI**, **Templates**, **Media**, **Library**, **Advanced**, and **About**. At minimum, configure an AI provider in **AI**. Media generation is independent: enable only the sources and media types you want in **Media**.
+The settings window is organized into **Overview**, **AI**, **Templates**, **Sources**, **Media**, **Library**, **Advanced**, and **About**. At minimum, configure an AI provider in **AI**. Media generation is independent: enable sources in **Sources** and the media types you want in **Media**.
 
 Start with one game and use **Preview and choose Metadata AI changes**. It shows current and proposed values without writing them, and lets you apply only selected changes.
 

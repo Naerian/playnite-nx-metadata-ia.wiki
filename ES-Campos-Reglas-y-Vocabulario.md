@@ -41,7 +41,7 @@ El vocabulario se puede revisar y editar en **Avanzado > Reglas**. Se oculta int
 
 ## Series y nombres de ordenación
 
-Cuando se solicita **Serie** u **Orden de nombre**, Metadata AI puede utilizar IGDB como fuente factual estructurada. Configura el Client ID y Client Secret de IGDB/Twitch en **Media > Fuentes**. La consulta compara título, año y nombres alternativos, y después revisa colecciones o franquicias junto con sus lanzamientos principales.
+Cuando se solicita **Serie** u **Orden de nombre**, Metadata AI puede utilizar IGDB como fuente factual estructurada. Configura el Client ID y Client Secret de IGDB/Twitch en **Fuentes**. La consulta compara título, año y nombres alternativos, y después revisa colecciones o franquicias junto con sus lanzamientos principales.
 
 Las posiciones siguen la secuencia cronológica real devuelta por IGDB, no solo los juegos presentes en Playnite. Si la biblioteca contiene las entregas 2 y 5 de una saga más larga, sus nombres de ordenación pueden conservar las posiciones 2 y 5 en lugar de renumerarse como 1 y 2.
 

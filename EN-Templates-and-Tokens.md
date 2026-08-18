@@ -33,8 +33,8 @@ Generated prose tokens are normalized into valid HTML. Multiple paragraphs are e
 | `{similarGames}` | Comparisons; omit this token if you do not want other games mentioned. |
 | `{notes}` | Additional editorial information. |
 | `{features}` | Concise feature list (all features as a single list). |
-| `{feature_1}`, `{feature_2}`, … | Individual feature by position. |
-| `{similar_game_1}`, `{similar_game_2}`, … | Individual similar game name by position. |
+| `{feature_N}` | Single feature at 1-based index N. The table **Copy** button inserts `{feature_1}`; add `{feature_2}`, `{feature_3}`, … as needed. Unused slots are removed. |
+| `{similar_game_N}` | Single similar-game name at 1-based index N. **Copy** inserts `{similar_game_1}`. When these tokens are present, Metadata AI requests several comparable titles. |
 | `{recommendedFor}` | Intended player profile. |
 | `{genres}` | Genre list. |
 | `{tags}` | Tag list. |
@@ -44,7 +44,7 @@ Generated prose tokens are normalized into valid HTML. Multiple paragraphs are e
 | `{regions}` | Regions. |
 | `{categories}` | Category list. |
 
-Only tokens used by the active template need to contain text for the final description. Other generated fields may still be applied to Playnite according to the **Fields** tab.
+Only tokens used by the active template need to contain text for the final description. Other generated fields may still be applied to Playnite according to the **Fields** tab. Use **Copy** in the token table instead of typing placeholders by hand.
 
 ## Indexed tokens
 
@@ -56,7 +56,7 @@ Only tokens used by the active template need to contain text for the final descr
 
 When the template contains indexed feature tokens, the AI is instructed to populate the features array with at least that many items. Any `{feature_N}` tokens beyond the number of generated features are removed silently.
 
-`{similar_game_1}`, `{similar_game_2}`, … work the same way for similar game names. When these tokens are present the AI returns a proper array of individual names, which is more reliable than splitting the freeform `{similarGames}` text. `{similarGames}` remains available for prose-style comparisons.
+`{similar_game_1}`, `{similar_game_2}`, … work the same way for similar game names. When these tokens are present the AI returns a proper array of individual names (typically three to six comparable titles), which is more reliable than splitting the freeform `{similarGames}` text. `{similarGames}` remains available for prose-style comparisons. If you paste the table label `{feature_N}` or `{similar_game_N}` (letter N), Metadata AI treats it as the first indexed slot.
 
 ## Token length
 
