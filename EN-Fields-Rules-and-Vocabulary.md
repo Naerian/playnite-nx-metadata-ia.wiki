@@ -21,9 +21,9 @@ Strict mode avoids creating companies, age ratings, or regions when confidence i
 
 ## Consistent list fields
 
-Tags, categories, genres, and features can become fragmented when equivalent terms are written differently. Metadata AI provides three controls:
+Tags, categories, genres, features, and age ratings can become fragmented when equivalent terms are written differently. Metadata AI provides three controls:
 
-- Prefer values that already exist in Playnite.
+- **Prefer existing Playnite values**: available for genres, tags, features, categories, and age ratings. When enabled, only values that already exist in the Playnite database are applied; new terms are never created for that field.
 - Use a local vocabulary memory per output language.
 - Apply blacklists and optional tag/category prefixes.
 

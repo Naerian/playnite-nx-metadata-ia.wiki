@@ -32,7 +32,9 @@ Los tokens de prosa generada se normalizan como HTML válido. Los distintos pár
 | `{estimatedLength}` | Duración aproximada cuando existe información suficiente. |
 | `{similarGames}` | Comparaciones; omite este token si no quieres nombrar otros juegos. |
 | `{notes}` | Información editorial adicional. |
-| `{features}` | Lista concisa de características. |
+| `{features}` | Lista concisa de características (todas en un bloque). |
+| `{feature_1}`, `{feature_2}`, … | Característica individual por posición. |
+| `{similar_game_1}`, `{similar_game_2}`, … | Nombre de juego similar individual por posición. |
 | `{recommendedFor}` | Perfil de jugador recomendado. |
 | `{genres}` | Lista de géneros. |
 | `{tags}` | Lista de etiquetas. |
@@ -43,6 +45,18 @@ Los tokens de prosa generada se normalizan como HTML válido. Los distintos pár
 | `{categories}` | Lista de categorías. |
 
 Solo los tokens presentes en la plantilla activa necesitan contenido para construir la descripción. Otros campos generados pueden seguir aplicándose a Playnite según la pestaña **Campos**.
+
+## Tokens indexados
+
+`{feature_1}`, `{feature_2}`, `{feature_3}`, … insertan una característica individual en la posición exacta de la plantilla. Permiten controlar el diseño con más precisión que el bloque `{features}` — por ejemplo, colocar características concretas en línea dentro de una frase o construir un bloque estructurado personalizado:
+
+```html
+<p><strong>{feature_1}</strong> — {feature_2} — {feature_3}</p>
+```
+
+Cuando la plantilla contiene tokens de características indexados, la IA recibe la instrucción de generar al menos ese número de elementos. Los tokens `{feature_N}` que superen el número de características generadas se eliminan automáticamente.
+
+`{similar_game_1}`, `{similar_game_2}`, … funcionan igual para los nombres de juegos similares. Al usar estos tokens la IA devuelve una lista real de nombres individuales, más fiable que dividir el texto libre de `{similarGames}`. El token `{similarGames}` sigue disponible para comparaciones en formato prosa.
 
 ## Longitud de tokens
 

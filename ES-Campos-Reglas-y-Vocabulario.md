@@ -21,9 +21,9 @@ El modo estricto evita crear compañías, clasificaciones por edad o regiones cu
 
 ## Coherencia en listados
 
-Etiquetas, categorías, géneros y características pueden fragmentarse si se escriben términos equivalentes de varias formas. Metadata AI ofrece tres controles:
+Etiquetas, categorías, géneros, características y clasificaciones por edad pueden fragmentarse si se escriben términos equivalentes de varias formas. Metadata AI ofrece tres controles:
 
-- Preferir valores que ya existen en Playnite.
+- **Usar solo valores existentes de Playnite**: disponible para géneros, etiquetas, características, categorías y clasificaciones por edad. Cuando está activado, solo se aplican valores que ya existen en la base de datos de Playnite; no se crean términos nuevos para ese campo.
 - Usar memoria de vocabulario local por idioma.
 - Aplicar listas negras y prefijos opcionales para etiquetas/categorías.
 

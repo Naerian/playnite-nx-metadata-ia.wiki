@@ -32,7 +32,9 @@ Generated prose tokens are normalized into valid HTML. Multiple paragraphs are e
 | `{estimatedLength}` | Approximate playtime when sufficiently supported. |
 | `{similarGames}` | Comparisons; omit this token if you do not want other games mentioned. |
 | `{notes}` | Additional editorial information. |
-| `{features}` | Concise feature list. |
+| `{features}` | Concise feature list (all features as a single list). |
+| `{feature_1}`, `{feature_2}`, … | Individual feature by position. |
+| `{similar_game_1}`, `{similar_game_2}`, … | Individual similar game name by position. |
 | `{recommendedFor}` | Intended player profile. |
 | `{genres}` | Genre list. |
 | `{tags}` | Tag list. |
@@ -43,6 +45,18 @@ Generated prose tokens are normalized into valid HTML. Multiple paragraphs are e
 | `{categories}` | Category list. |
 
 Only tokens used by the active template need to contain text for the final description. Other generated fields may still be applied to Playnite according to the **Fields** tab.
+
+## Indexed tokens
+
+`{feature_1}`, `{feature_2}`, `{feature_3}`, … insert a single feature at the exact position in the template. This lets you control the layout more precisely than the bulk `{features}` list — for example, placing specific features inline inside a sentence or building a custom structured block:
+
+```html
+<p><strong>{feature_1}</strong> — {feature_2} — {feature_3}</p>
+```
+
+When the template contains indexed feature tokens, the AI is instructed to populate the features array with at least that many items. Any `{feature_N}` tokens beyond the number of generated features are removed silently.
+
+`{similar_game_1}`, `{similar_game_2}`, … work the same way for similar game names. When these tokens are present the AI returns a proper array of individual names, which is more reliable than splitting the freeform `{similarGames}` text. `{similarGames}` remains available for prose-style comparisons.
 
 ## Token length
 
