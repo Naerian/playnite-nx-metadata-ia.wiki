@@ -40,7 +40,7 @@ Default headings are localized. Text typed directly into a custom template is li
 
 ## Categories or tags vary between runs
 
-LLMs are probabilistic. Enable preference for existing Playnite values and local vocabulary memory. Use append carefully, set sensible maximums, and review the vocabulary periodically.
+LLMs are probabilistic. Enable preference for existing Playnite values and, if you want, local vocabulary memory. Use append carefully, set sensible maximums, and review the vocabulary periodically. When filling genres, tags, or features, Metadata AI also strips store branding and reuses spellings already in Playnite when they match; small differences across models or languages can still appear.
 
 ## A media source returns art for a different game
 
@@ -62,7 +62,7 @@ The batch result gives the specific reason. Metadata AI prefers leaving the valu
 
 ## A batch stopped before every game was updated
 
-The result window lists the unmodified games and reasons. Use **Retry pending** after resolving quota, credentials, or connectivity; use **Copy list** or **Export list** to keep the report. Games completed before the stop remain updated.
+The result window lists the unmodified games and reasons. If a free provider returned 429 or ran out of quota, Metadata AI may already have moved to the next enabled profile; otherwise use **Retry pending** after waiting or switching providers. Use **Copy list** or **Export list** to keep the report. Games completed before the stop remain updated. The progress window should close on its own when a batch finishes or is cancelled.
 
 ## The Extra Metadata Loader logo action is missing
 

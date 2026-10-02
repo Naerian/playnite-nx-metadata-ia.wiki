@@ -27,9 +27,11 @@ La acción para todos solicita confirmación y se refiere a los juegos visibles 
 
 ## Cancelación y errores
 
-Los diálogos de progreso se pueden cancelar. La cancelación detiene nuevos trabajos y no debe abrir después el selector manual. Los juegos ya completados permanecen actualizados; el resumen diferencia cancelaciones de errores del proveedor o formato.
+Los diálogos de progreso se pueden cancelar. La cancelación detiene nuevos trabajos de inmediato y cierra el diálogo aunque el proveedor aún esté respondiendo. Los juegos ya completados permanecen actualizados; el resumen diferencia cancelaciones de errores del proveedor o formato.
 
-Cuando un lote se detiene, alcanza el límite del proveedor o no puede actualizar algunas entradas, la ventana final enumera cada juego no modificado y su causa. Los motivos largos saltan de línea y siguen siendo legibles. Según la acción, pueden utilizarse **Reintentar pendientes**, **Copiar listado** o **Exportar listado** para revisarlos más tarde.
+Los lotes de metadatos procesan **un juego detrás de otro**, de modo que las grafías ya guardadas en Playnite pueden reutilizarse en los siguientes. Si un proveedor gratuito agota cuota o se satura, Metadata AI puede probar el siguiente perfil habilitado y continuar el lote. Al terminar o cancelar, la ventana de progreso debe cerrarse sola; si el proveedor falla a mitad de camino, la ventana final enumera cada juego no modificado y su causa.
+
+Cuando un lote se detiene, alcanza el límite del proveedor o no puede actualizar algunas entradas, esa ventana final sigue siendo legible (los motivos largos saltan de línea). Según la acción, pueden utilizarse **Reintentar pendientes**, **Copiar listado** o **Exportar listado** para revisarlos más tarde.
 
 Las respuestas JSON del proveedor se transforman en explicaciones más breves. Un juego puede quedar sin cambios porque el modo de aplicación conservó el valor actual, no existía un resultado fiable, faltaban credenciales o un error anterior detuvo el resto del lote; estos casos se separan cuando es posible.
 

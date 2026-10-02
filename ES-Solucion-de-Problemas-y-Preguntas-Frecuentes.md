@@ -40,11 +40,11 @@ Los encabezados predeterminados se localizan. El texto escrito en una plantilla 
 
 ## Las categorías o etiquetas cambian entre ejecuciones
 
-Los LLM son probabilisticos. Activa la preferencia por valores existentes y la memoria de vocabulario local. Usa añadir con cuidado, limita los elementos y revisa el vocabulario periódicamente.
+Los LLM son probabilísticos. Activa la preferencia por valores existentes de Playnite y, si quieres, la memoria de vocabulario local. Usa añadir con cuidado, limita los elementos y revisa el vocabulario periódicamente. Al rellenar géneros, etiquetas o características, Metadata AI también limpia marcas de tienda y reutiliza grafías ya presentes en Playnite cuando coinciden; aun así puede haber pequeñas diferencias entre modelos o idiomas.
 
 ## Una fuente devuelve arte de otro juego
 
-Actualiza a la última versión. La coincidencia actual rechaza títulos debiles y normaliza sufijos de edición. Si persiste, informa del título exacto en Playnite, fuente, plataforma y URL del candidato.
+Actualiza a la última versión. La coincidencia actual rechaza títulos débiles y normaliza sufijos de edición. Si persiste, informa del título exacto en Playnite, fuente, plataforma y URL del candidato.
 
 ## No aparecen medios aunque la web tenga imágenes
 
@@ -62,7 +62,7 @@ El resultado del lote muestra la causa concreta. Metadata AI prefiere dejar el c
 
 ## Un lote se detuvo antes de actualizar todos los juegos
 
-La ventana final enumera los juegos no modificados y sus causas. Usa **Reintentar pendientes** después de resolver la cuota, credenciales o conexión; **Copiar listado** o **Exportar listado** permiten conservar el informe. Los juegos completados antes de detenerse permanecen actualizados.
+La ventana final enumera los juegos no modificados y sus causas. Si el proveedor gratuito devolvió 429 o agotó cuota, Metadata AI puede haber pasado al siguiente perfil habilitado; si no, usa **Reintentar pendientes** después de esperar o cambiar de proveedor. **Copiar listado** o **Exportar listado** permiten conservar el informe. Los juegos completados antes de detenerse permanecen actualizados. La ventana de progreso debe cerrarse sola al terminar o cancelar.
 
 ## No aparece la acción de logos de Extra Metadata Loader
 

@@ -27,9 +27,11 @@ The all-games action asks for confirmation and refers to the games currently vis
 
 ## Cancellation and errors
 
-Progress dialogs can be cancelled. Cancellation stops scheduling further work and should not open the manual media picker afterwards. Completed games remain updated; the summary distinguishes cancellation from provider or parsing errors.
+Progress dialogs can be cancelled. Cancellation stops new work immediately and closes the dialog even if the provider is still responding. Completed games remain updated; the summary distinguishes cancellation from provider or parsing errors.
 
-When a batch stops, reaches a provider limit, or cannot update some entries, the result window lists every unmodified game and its reason. Long reasons wrap and remain readable. Depending on the action, the window can **Retry pending**, **Copy list**, or **Export list** for later review.
+Metadata batches process **one game at a time**, so spellings already saved in Playnite can be reused on later games. If a free provider runs out of quota or becomes saturated, Metadata AI can probe the next enabled profile and continue the batch. When a batch finishes or is cancelled, the progress window should close on its own; if the provider fails mid-batch, the result window lists every unmodified game and its reason.
+
+When a batch stops, reaches a provider limit, or cannot update some entries, that result window stays readable (long reasons wrap). Depending on the action, the window can **Retry pending**, **Copy list**, or **Export list** for later review.
 
 Provider JSON bodies are converted into shorter user-facing explanations. A game may remain unchanged because the apply rule preserved its current value, no reliable result existed, credentials were missing, or a previous error stopped the remaining batch; these cases are reported separately where possible.
 
